@@ -95,12 +95,50 @@
 .place__vlog:hover{ border-bottom-color:currentColor; }
 .place.is-active .place__name{ color:var(--accent); }
 
-.atlas__note{
-  padding:1.2rem clamp(1.4rem,2.4vw,2.2rem) 2rem;
-  border-top:1px solid var(--line);
-  font:400 .66rem/1.6 var(--mono); color:var(--muted);
+/* back to the home page's route, where you left it */
+.atlas__back{
+  display:inline-block; margin-bottom:1.4rem;
+  font:500 .74rem/1 var(--mono); color:var(--accent);
+  border-bottom:1px solid transparent; padding-bottom:.2rem;
 }
-.atlas__note code{ color:var(--accent); }
+.atlas__back:hover{ border-bottom-color:currentColor; }
+.atlas__foot{
+  padding:1.4rem clamp(1.4rem,2.4vw,2.2rem) 2rem;
+  border-top:1px solid var(--line);
+}
+.atlas__continue{
+  display:inline-block; padding:.65rem 1.2rem; border-radius:999px;
+  background:#FF7A3D; color:#111; font-weight:500; font-size:.92rem;
+  transition:transform .3s var(--ease);
+}
+.atlas__continue:hover{ transform:translateY(-2px); }
+
+/* ---------------- nav: matches the home page (css/lidar.css) ---------------- */
+.nav--route{ gap:clamp(.8rem, 2vw, 2rem); font-family:var(--mono); font-size:.78rem; letter-spacing:.04em; }
+.nav--route .nav__mark{
+  font-family:var(--display); font-stretch:125%; font-weight:800;
+  font-size:1rem; letter-spacing:.08em;
+}
+.nav--route .nav__mark:hover{ color:inherit; }
+.nav--route .nav__links{ gap:clamp(.8rem, 1.8vw, 1.6rem); }
+.nav--route .nav__links a{
+  font:inherit; letter-spacing:inherit; text-transform:none;
+  opacity:.8; transition:opacity .2s;
+}
+.nav--route .nav__links a::after{ content:none; }
+.nav--route .nav__links a:hover, .nav--route .nav__links a[aria-current]{ color:inherit; opacity:1; }
+.nav--route .nav__quick{ opacity:.8; border-bottom:1px solid currentColor; }
+.nav--route .nav__quick:hover{ opacity:1; }
+.nav--route .nav__cta{
+  font:500 .78rem/1 var(--mono); letter-spacing:.04em; text-transform:none;
+  padding:.45rem .9rem; background:#FF7A3D; color:#111;
+}
+.nav--route .nav__cta:hover{ background:#FF7A3D; }
+@media (max-width: 900px){
+  .nav--route .nav__links a{ font-size:1rem; opacity:1; }
+  .nav--route .nav__quick{ margin-left:auto; }
+  .nav--route .nav__burger{ margin-left:0; }
+}
 
 /* ---------------- map ---------------- */
 .atlas__map{ position:relative; background:var(--paper-2); }

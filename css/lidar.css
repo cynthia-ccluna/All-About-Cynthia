@@ -84,7 +84,7 @@ a{ color:inherit; }
 }
 
 /* ---------- the route: tall, so scrolling has somewhere to go ---------- */
-.route{ position:relative; z-index:1; height:1400vh; }
+.route{ position:relative; z-index:1; height:1500vh; }
 
 /* each stop is a fixed panel; only the one the robot has reached is shown */
 .stop{
@@ -127,6 +127,46 @@ a{ color:inherit; }
   font-size:1.1rem; margin:1.4rem 0 .2rem;
 }
 .stop__meta{ font-family:var(--mono); font-size:.76rem; }
+/* the role, right under a project's name */
+.stop__card .stop__role{
+  font-family:var(--display); font-stretch:112%; font-weight:650;
+  font-size:1.05rem; color:var(--topic); margin:-.2rem 0 .9rem;
+}
+.stop__role span{ font-weight:450; opacity:.75; }
+
+/* /about: full-bleed, no card. The credo in two lines across the top
+   centre; the robot drives below it (camera set in scenes.js). A soft
+   cream wash behind the words keeps the point cloud from fighting them. */
+.stop--open.stop--about{ width:min(92rem, calc(100vw - 2 * var(--gutter))); top:clamp(6rem, 24vh, 15rem); }
+.stop--about::before{
+  content:""; position:absolute; z-index:-1; pointer-events:none;
+  inset:-3rem -6rem -4rem;
+  background:radial-gradient(closest-side, rgba(247,243,237,.95) 55%, rgba(247,243,237,0));
+}
+.stop--about .stop__card{ padding:0; }
+.stop--about .stop__card p:not(.stop__topic){ font-size:1.1rem; max-width:40rem; margin-left:auto; margin-right:auto; }
+.stop__credo{
+  font-size:clamp(1.9rem, calc((100vw - 2 * var(--gutter)) / 26.5), 4.8rem);
+  line-height:1.06; letter-spacing:-.01em; margin:0 0 1.4rem;
+}
+.stop__credo > span{ display:block; }
+@media (min-width:761px){ .stop__credo > span{ white-space:nowrap; } }
+.stop__credo em{ font-style:normal; color:var(--topic); }
+
+/* the chapter's table of contents */
+.chapter__stops{
+  list-style:none; padding:0; margin:1.6rem auto 0;
+  display:flex; flex-wrap:wrap; justify-content:center; gap:.5rem;
+}
+.chapter__stops a{
+  display:inline-flex; gap:.5rem; align-items:baseline;
+  padding:.4rem .8rem; border:1px solid var(--card-line); border-radius:999px;
+  background:var(--card); color:var(--fg); text-decoration:none;
+  font-family:var(--mono); font-size:.76rem;
+  transition:border-color .2s, color .2s;
+}
+.chapter__stops a > span:first-child{ color:var(--topic); }
+.chapter__stops a:hover, .chapter__stops a:focus-visible{ border-color:var(--moose); color:var(--topic); }
 .stop__links a, .stop__mail a{
   color:var(--fg); text-decoration:none; border-bottom:1px solid var(--moose);
 }
@@ -149,14 +189,85 @@ a{ color:inherit; }
 .stop__hint{ font-family:var(--mono); font-size:.74rem; margin-top:1rem !important; animation:bob 2.4s ease-in-out infinite; }
 
 /* the chapter break at the top of the head */
-.stop--chapter .stop__card{
-  background:radial-gradient(closest-side, rgba(247,243,237,.92), rgba(247,243,237,.7) 60%, rgba(247,243,237,0));
-  padding:2rem 3rem 2.6rem;
+.stop__lede{ max-width:32rem; margin:1.1rem auto 0 !important; font-size:1.05rem; }
+
+/* chapter breaks: one card, centred near the top, the robot below it.
+   The whole photo on the left at its own proportions (no crop), words right. */
+.stop--open.stop--chapter{ width:min(52rem, calc(100vw - 2 * var(--gutter))); text-align:left; }
+.stop--open.stop--chapter .stop__card{
+  position:relative; display:grid; grid-template-columns:auto minmax(0, 1fr);
+  padding:0; overflow:hidden;
+  background:var(--card); border:1px solid var(--card-line);
+  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+  box-shadow:0 18px 50px -24px rgba(33,26,21,.35);
 }
-.stop--chapter .stop__mega{ font-size:clamp(2.4rem, 7vw, 6rem); }
-.stop--chapter .stop__sub code{ font-family:var(--mono); color:var(--topic); }
-.stop__lede{ max-width:32rem; margin:.9rem auto 0 !important; }
+.chapter__photo{ margin:0; height:min(60vh, 32rem); }
+.chapter__photo img{ display:block; height:100%; width:auto; }
+.chapter__text{ padding:clamp(1.4rem, 3vw, 2.8rem); align-self:center; }
+.stop--chapter .stop__mega{ font-size:clamp(2.2rem, 4.4vw, 4.6rem); letter-spacing:.03em; line-height:.95; }
+.stop--chapter .stop__lede{ margin:1rem 0 0 !important; }
+.stop--chapter .chapter__stops{ justify-content:flex-start; }
+
+/* LiDAR scan: when a chapter comes up, a beam sweeps left to right across
+   the card, trailing a band of scan points, and the photo and words are
+   "mapped in" behind it: the narrow photo first, then the words. */
+.stop--chapter .stop__card::after{
+  content:""; position:absolute; top:0; bottom:0; left:0; width:5rem; z-index:2;
+  pointer-events:none; opacity:0;
+  background:
+    radial-gradient(circle, rgba(255,122,61,.55) 1px, transparent 1.6px) 0 0 / 7px 7px,
+    linear-gradient(90deg, rgba(255,122,61,0), rgba(255,122,61,.14));
+  -webkit-mask:linear-gradient(90deg, transparent, #000);
+          mask:linear-gradient(90deg, transparent, #000);
+  border-right:2px solid var(--moose);
+  box-shadow:6px 0 18px -4px rgba(255,122,61,.6);
+}
+.stop--chapter.is-on .stop__card::after{ animation:scan-beam 1.5s linear .2s both; }
+.stop--chapter.is-on .chapter__photo{ animation:scan-in .3s linear .2s both; }
+.stop--chapter.is-on .chapter__text{ animation:scan-in 1.2s linear .5s both; }
+@keyframes scan-beam{
+  0%  { opacity:1; transform:translateX(-5rem); }
+  92% { opacity:1; }
+  100%{ opacity:0; transform:translateX(min(52rem, calc(100vw - 2 * var(--gutter)))); }
+}
+@keyframes scan-in{
+  from{ clip-path:inset(0 100% 0 0); }
+  to  { clip-path:inset(0 0 0 0); }
+}
+@media (prefers-reduced-motion:reduce){
+  .stop--chapter.is-on .stop__card::after,
+  .stop--chapter.is-on .chapter__photo,
+  .stop--chapter.is-on .chapter__text{ animation:none; }
+}
+
+/* DeepSpeed's results, big enough to see */
+.stats{ list-style:none; padding:0; margin:.4rem 0 1rem; display:grid; grid-template-columns:repeat(2, 1fr); gap:.8rem 1rem; }
+.stats li{ border-top:2px solid var(--moose); padding-top:.45rem; }
+.stats b{
+  display:block; font-family:var(--display); font-stretch:112%; font-weight:850;
+  font-size:clamp(1.8rem, 2vw + 1rem, 2.5rem); line-height:1; color:var(--fg);
+}
+.stats sup{ font-size:.45em; vertical-align:super; margin-left:.05em; }
+.stats span{ display:block; margin-top:.3rem; font-family:var(--mono); font-size:.66rem; line-height:1.35; color:var(--fg-soft); }
 @keyframes bob{ 50%{ transform:translateY(5px); } }
+
+/* /travel: the counts, the scanned-in world map (js/lidar/worldmap.js), a real button */
+.stop__card .travel__count{
+  font-family:var(--mono); font-size:.8rem; color:var(--fg-soft); margin:.1rem 0 .8rem;
+}
+.travel__count b{
+  font-family:var(--display); font-stretch:112%; font-weight:850; font-size:1.9rem;
+  color:var(--fg); vertical-align:-.12em; margin-right:.15rem;
+}
+.travel__count i{ font-style:normal; margin:0 .5rem; color:var(--topic); }
+.worldmap{
+  display:block; margin:.2rem 0 .4rem; padding:.6rem; border-radius:10px;
+  border:1px solid var(--card-line); background:rgba(247,243,237,.6);
+  transition:border-color .2s;
+}
+.worldmap:hover, .worldmap:focus-visible{ border-color:var(--moose); }
+.worldmap canvas{ display:block; width:100%; height:auto; }
+.stop--travel .stop__actions{ margin-top:1rem; }
 
 
 .tags{ display:flex; flex-wrap:wrap; gap:.4rem; padding:0; margin:1rem 0 0; list-style:none; }
@@ -222,6 +333,7 @@ a{ color:inherit; }
   position:absolute; left:0; top:0; width:0; height:0;
   --h:clamp(150px, 26vh, 260px);        /* a single photo: this tall, its own width */
   opacity:0; transform-origin:0 0; will-change:transform, opacity;
+  transition:opacity .35s linear;        /* main.js sets opacity every frame; this smooths the jumps */
 }
 .float-set--fan{ --w:clamp(128px, 10.5vw, 170px); }
 .float-set.is-faint{ filter:grayscale(1); }
@@ -317,7 +429,9 @@ a{ color:inherit; }
   .stop.is-on{ transform:none; }
   .stop--open{ top:4.5rem; bottom:auto; left:50%; transform:translate(-50%, 12px); max-height:none; }
   .stop--open.is-on{ transform:translate(-50%, 0); }
-  .stop--chapter .stop__card{ padding:1rem; }
+  .chapter__photo{ height:min(34vh, 14rem); }
+  .chapter__text{ padding:1rem; }
+  .stop--chapter .chapter__stops{ display:none; }
   .detail{ top:auto; bottom:3.2rem; transform:translateY(12px); }
   .detail.is-on{ transform:none; }
   .detail__card{ max-height:60vh; }

@@ -29,7 +29,7 @@ var RACE_EVENTS = [
 
   {
     name: 'Sim Racing League',
-    title: 'ICRA 2026 · IFAC 2026',
+    title: 'ICRA 2026 · IROS',
     date: '2026',
     place: 'Online',
     results: [
@@ -37,15 +37,15 @@ var RACE_EVENTS = [
         league: '5th RoboRacer Sim Racing League',
         at: 'ICRA 2026',
         rows: [
-          ['Qualification', '6th', 'of 78 teams'],
+          ['Qualification race', '6th', 'of 78 teams'],
           ['Final stage race', '11th', '']
         ]
       },
       {
         league: '6th RoboRacer Sim Racing League',
-        at: 'IFAC 2026',
+        at: 'IROS',
         rows: [
-          ['Qualification', '1st', 'of 55 teams'],
+          ['Qualification race', '1st', 'of 55 teams'],
           ['Final stage race', '2nd', '']
         ]
       }
@@ -57,7 +57,7 @@ var RACE_EVENTS = [
     title: '27th Roboracer Autonomous Racing Competition',
     date: 'Jun 2026',
     place: 'Vienna, Austria',
-    result: 'Qualified 8th of 29 teams · P9 in the Classic Cup',
+    result: '8th of 29 teams in Time Trial · 9th in Classic Cup',
     images: ['assets/img/events/icra-2026.jpg']
   },
 

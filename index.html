@@ -36,9 +36,9 @@
 <header class="nav">
   <a class="nav__mark" href="#top" aria-label="Cynthia — back to the start">CYNTHIA</a>
   <nav class="nav__links" aria-label="Primary">
-    <a href="#racing">Work</a>
+    <a href="#work">On the Clock</a>
     <a href="#offclock">Off the Clock</a>
-    <a href="#travel">Travel</a>
+    <a href="travel.html">Travel</a>
     <a href="#contact">Contact</a>
   </nav>
   <a class="nav__quick" href="quick.html">Quick view</a>
@@ -60,17 +60,30 @@
     </div>
   </section>
 
-  <section class="stop" id="about">
+  <section class="stop stop--open stop--about" id="about">
     <div class="stop__card">
-      <p class="stop__topic">/about</p>
-      <h2 class="stop__title">Driven by curiosity to start the impossible, powered by action to see it through.</h2>
-      <p>Robotic systems, computer vision, and embodied AI &mdash; building intelligence
-        that interacts with the physical world. Studying Electrical and Electronic
-        Engineering at Nanyang Technological University.</p>
-      <ul class="tags" aria-label="Skills">
-        <li>ROS2</li><li>SLAM</li><li>LiDAR</li><li>FPGA</li><li>CNN</li>
-        <li>VLM</li><li>TensorFlow</li><li>Docker</li>
-      </ul>
+      <h2 class="stop__title stop__credo"><span>Driven by curiosity to <em>start the impossible</em>,</span> <span>powered by action to <em>see it through</em>.</span></h2>
+    </div>
+  </section>
+
+  <!-- chapter: the work half (left cheek, left antler) -->
+  <section class="stop stop--open stop--chapter" id="work">
+    <div class="stop__card">
+      <figure class="chapter__photo"><img src="assets/img/hero/machine.jpg" alt="Cynthia at her laptop in the pit at an autonomous racing competition"></figure>
+      <div class="chapter__text">
+      <p class="stop__topic">/work</p>
+      <h2 class="stop__mega">ON THE<br>CLOCK</h2>
+      <p class="stop__lede">Robots that race, robots that help at home, the models that let
+        them see and understand, and the hardware they run on.</p>
+      <ol class="chapter__stops" aria-label="Stops in this chapter">
+        <li><a href="#racing"><span>01</span>NTU DeepSpeed</a></li>
+        <li><a href="#robocup"><span>02</span>Robo@EEE</a></li>
+        <li><a href="#industry"><span>03</span>Delta Electronics</a></li>
+        <li><a href="#embedded"><span>04</span>URECA Research</a></li>
+        <li><a href="#vision"><span>05</span>Hearing Hypertension</a></li>
+        <li><a href="#teaching"><span>06</span>Teaching</a></li>
+      </ol>
+      </div>
     </div>
   </section>
 
@@ -78,10 +91,17 @@
     <div class="stop__card">
       <p class="stop__topic">/waypoint_01 &middot; autonomous racing</p>
       <h2 class="stop__title">NTU DeepSpeed</h2>
+      <p class="stop__role">Team Lead <span>(previous)</span></p>
+      <ul class="stats" aria-label="Results">
+        <li><b>1<sup>st</sup></b><span>of 55 &middot; Sim Racing qualification &middot; IROS</span></li>
+        <li><b>2<sup>nd</sup></b><span>Sim Racing final stage race &middot; IROS</span></li>
+        <li><b>9<sup>th</sup></b><span>Classic Cup &middot; ICRA 2026</span></li>
+        <li><b>15<sup>th</sup></b><span>of 55 &middot; IFAC 2026</span></li>
+      </ul>
       <p>We design, build, and program 1:10 scale autonomous vehicles to strict
         specifications. The goal is software that optimizes racing performance and
         speed while safely navigating the track without collisions.</p>
-      <p class="stop__meta">Previous team lead</p>
+      <ul class="tags" aria-label="Skills"><li>ROS2</li><li>SLAM</li><li>Localization</li><li>Path planning</li><li>LiDAR</li><li>Docker</li></ul>
       <p class="stop__links"><a href="https://ntudeepspeed.github.io/" target="_blank" rel="noopener">Team site &nearr;</a></p>
     </div>
   </section>
@@ -90,12 +110,14 @@
     <div class="stop__card">
       <p class="stop__topic">/waypoint_02 &middot; service robotics</p>
       <h2 class="stop__title">Robo@EEE</h2>
+      <p class="stop__role">Perception Co-lead</p>
       <p>I co-lead perception for Robo@EEE as we prepare for RoboCup@Home 2027, where
         service robots are tested on everyday tasks in a home. I handle the
         human&ndash;robot interaction and pick-and-place challenges: helping the robot
         notice and understand the people around it, then find, grasp and place
         everyday objects.</p>
-      <p class="stop__meta">Perception co-lead &middot; Ongoing</p>
+      <p class="stop__meta">RoboCup@Home 2027 &middot; Ongoing</p>
+      <ul class="tags" aria-label="Skills"><li>VLM</li><li>LLM</li><li>Behavior Trees</li><li>STT / TTS</li><li>ROS2</li></ul>
     </div>
   </section>
 
@@ -103,9 +125,11 @@
     <div class="stop__card">
       <p class="stop__topic">/waypoint_03 &middot; vision-language</p>
       <h2 class="stop__title">Delta Electronics</h2>
+      <p class="stop__role">Intern &middot; AISBD</p>
       <p>Developing and optimizing a vision-language model (VLM) pipeline that runs on
         a mobile robot.</p>
-      <p class="stop__meta">Intern &middot; AISBD &middot; 2026</p>
+      <p class="stop__meta">2026</p>
+      <ul class="tags" aria-label="Skills"><li>VLM</li><li>Object detection</li><li>Embedded AI</li></ul>
     </div>
   </section>
 
@@ -113,10 +137,12 @@
     <div class="stop__card">
       <p class="stop__topic">/waypoint_04 &middot; hardware acceleration</p>
       <h2 class="stop__title">URECA Research</h2>
+      <p class="stop__role">Undergraduate Researcher</p>
       <p>A dive into a completely unfamiliar domain: I implemented and optimized a
         Single Shot Detector on an FPGA. The best moment was watching the live camera
         stream identify objects and draw bounding boxes in real time.</p>
       <p class="stop__meta">Object detection on FPGA &middot; 2025 &mdash;</p>
+      <ul class="tags" aria-label="Skills"><li>FPGA</li><li>Hardware acceleration</li><li>SSD</li><li>Real-time detection</li></ul>
     </div>
   </section>
 
@@ -124,9 +150,11 @@
     <div class="stop__card">
       <p class="stop__topic">/waypoint_05 &middot; deep learning</p>
       <h2 class="stop__title">Hearing Hypertension</h2>
+      <p class="stop__role">First Author</p>
       <p>A deep-learning pipeline that classifies blood-pressure levels from
         heart-sound spectrograms using convolutional neural networks.</p>
-      <p class="stop__meta">First author &middot; Representing Taiwan &middot; 2022 &ndash; 23</p>
+      <p class="stop__meta">Representing Taiwan &middot; 2022 &ndash; 2023</p>
+      <ul class="tags" aria-label="Skills"><li>CNN</li><li>TensorFlow</li><li>Audio signal processing</li><li>Spectrograms</li></ul>
     </div>
   </section>
 
@@ -137,28 +165,36 @@
       <ul class="roles">
         <li><b>Academics Lead &mdash; MLDA@EEE</b> <span>2025 &mdash;</span>
           Two workshops for Learnova, a year-long ML programme for 250+ participants.</li>
-        <li><b>Training &amp; Development &mdash; Garage@EEE</b> <span>2024 &ndash; 25</span>
+        <li><b>Training &amp; Development &mdash; Garage@EEE</b> <span>2024 &ndash; 2025</span>
           Electronics and programming workshops, with industry tools brought in.</li>
         <li><b>ROS2 Basics &mdash; F1TENTH community</b> <span>2025</span>
           Taught 150+ beginners to run and tune an autonomous racing car in simulation.</li>
       </ul>
+      <ul class="tags" aria-label="Skills"><li>Workshop design</li><li>Machine learning</li><li>ROS2</li><li>Electronics</li></ul>
     </div>
   </section>
 
   <!-- the top of the head: work is behind, off the clock is ahead -->
   <section class="stop stop--open stop--chapter" id="offclock">
     <div class="stop__card">
-      <p class="stop__topic">/work &rarr; /off_the_clock</p>
-      <h2 class="stop__mega">OFF THE CLOCK</h2>
-      <p class="stop__sub"><code>$ ros2 launch cynthia off_the_clock.launch.py</code></p>
-      <p class="stop__lede">The left antler was the work. The right one is everything else &mdash;
-        analogue, slow, and entirely the point.</p>
+      <figure class="chapter__photo"><img src="assets/img/hero/human.jpg" alt="Cynthia Chen Ting-Ju"></figure>
+      <div class="chapter__text">
+      <p class="stop__topic">/life</p>
+      <h2 class="stop__mega">OFF THE<br>CLOCK</h2>
+      <p class="stop__lede">Everything else &mdash; analogue, slow, and entirely the point.</p>
+      <ol class="chapter__stops" aria-label="Stops in this chapter">
+        <li><a href="#music"><span>01</span>Music</a></li>
+        <li><a href="#japanese"><span>02</span>Japanese</a></li>
+        <li><a href="#community"><span>03</span>Sharing</a></li>
+        <li><a href="#travel"><span>04</span>Travel</a></li>
+      </ol>
+      </div>
     </div>
   </section>
 
   <section class="stop" id="music">
     <div class="stop__card">
-      <p class="stop__topic">/off_the_clock/music</p>
+      <p class="stop__topic">/life/music</p>
       <h2 class="stop__title">Music</h2>
       <ul class="roles">
         <li><b>Choir</b> Holding your line while hearing seven others.</li>
@@ -170,24 +206,35 @@
 
   <section class="stop" id="japanese">
     <div class="stop__card">
-      <p class="stop__topic">/off_the_clock/日本語</p>
+      <p class="stop__topic">/life/japanese</p>
       <h2 class="stop__title">Self-taught to JLPT N1</h2>
       <p>No class, no tutor &mdash; years of stubborn daily contact. Eighteen days in
         Niigata and Tokyo mentoring high school students put it to work.</p>
-      <h3 class="stop__minor">Passing it on</h3>
-      <p>I go back and talk to students in Taiwan about studying in Singapore &mdash; the
-        parts the brochures leave out. Vice President of the Japanese Appreciation Club;
-        events for the Singapore Taiwanese Student Association.</p>
+      <p class="stop__meta">Vice President &middot; Japanese Appreciation Club</p>
     </div>
   </section>
 
-  <section class="stop" id="travel">
+  <section class="stop" id="community">
+    <div class="stop__card">
+      <p class="stop__topic">/life/sharing</p>
+      <h2 class="stop__title">Sharing</h2>
+      <p>I go back and talk to students in Taiwan about studying in Singapore &mdash; the
+        application, the money, the homesickness, the parts the brochures leave out.</p>
+      <p>I also run events for the Singapore Taiwanese Student Association.</p>
+    </div>
+  </section>
+
+  <section class="stop stop--travel" id="travel">
     <div class="stop__card">
       <p class="stop__topic">/travel &middot; closing the loop</p>
       <h2 class="stop__title">I like going places.</h2>
-      <p>Every place I have actually stood in, pinned on a world map &mdash; and every
-        route so far has led back home.</p>
-      <p class="stop__links"><a href="travel.html">Open the travel map &rarr;</a></p>
+      <p class="travel__count"><b id="travelCountries">&ndash;</b> countries <i>&middot;</i> <b id="travelPlaces">&ndash;</b> places</p>
+      <!-- the world, scanned in as dots; every place pins up and routes home (js/lidar/worldmap.js) -->
+      <a class="worldmap" href="travel.html" aria-label="Open the travel map">
+        <canvas id="worldmap" aria-hidden="true"></canvas>
+      </a>
+      <p>Every place I have actually stood in &mdash; and every route so far has led back home.</p>
+      <p class="stop__actions"><a class="btn btn--solid" href="travel.html">Open the travel map &rarr;</a></p>
     </div>
   </section>
 
@@ -207,7 +254,7 @@
         <li><a href="https://github.com/cynthia-ccluna" target="_blank" rel="noopener">GitHub</a></li>
         <li><a href="https://ntudeepspeed.github.io/" target="_blank" rel="noopener">NTU DeepSpeed</a></li>
       </ul>
-      <p class="stop__done"><code>Mapping complete. <span lang="zh-Hant">麋鹿不迷路。</span></code></p>
+      <p class="stop__done"><code>Mapping complete.</code></p>
       <button class="btn btn--ghost" type="button" id="relocalize">Re-localize &#8635;</button>
     </div>
   </section>
@@ -234,11 +281,14 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="js/events-data.js"></script>
+<script src="js/travel-data.js"></script>
+<script src="js/lidar/world-dots.js"></script>
 <script src="js/lidar/scenes.js"></script>
 <script src="js/lidar/icons.js"></script>
 <script src="js/lidar/map.js"></script>
 <script src="js/lidar/minimap.js"></script>
 <script src="js/lidar/robot.js"></script>
 <script src="js/lidar/main.js"></script>
+<script src="js/lidar/worldmap.js"></script>
 </body>
 </html>

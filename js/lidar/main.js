@@ -46,6 +46,8 @@
 
   /* ---------- panels ---------- */
   var panels = SCENES.map(function (s) { return document.getElementById(s.id); });
+  // an ordinary side panel: floats and the overhead view keep clear of its width
+  var sidePanel = document.querySelector('.stop:not(.stop--open):not(.stop--chapter)');
 
   function maxScroll() { return Math.max(1, document.documentElement.scrollHeight - window.innerHeight); }
   function readScroll() { return clamp(window.scrollY / maxScroll(), 0, 1); }
@@ -80,11 +82,20 @@
     if (k === 0) p = 0;
     window.scrollTo({ top: p * maxScroll(), behavior: instant || reduce ? 'auto' : 'smooth' });
   }
+  // file:// pages have a null origin, and Chrome refuses replaceState there.
+  // The URL update is cosmetic, so skip it rather than abort the jump.
+  function setUrl(url) {
+    try { history.replaceState(null, '', url); } catch (err) { /* opened from disk */ }
+  }
   function goTo(k) {
-    history.replaceState(null, '', '#' + SCENES[k].id);
+    setUrl('#' + SCENES[k].id);
     scrollToScene(k);
   }
   document.addEventListener('click', function (e) {
+    // off to the travel map: put the current stop in the URL, so the
+    // browser's Back button lands on it again (travel.html links back too)
+    var away = e.target.closest && e.target.closest('a[href^="travel.html"]');
+    if (away && shownPanel > 0) setUrl('#' + SCENES[shownPanel].id);
     var a = e.target.closest && e.target.closest('a[href^="#"]');
     if (!a) return;
     var k = sceneIndex(a.getAttribute('href'));
@@ -94,7 +105,7 @@
   });
   var relocalize = document.getElementById('relocalize');
   if (relocalize) relocalize.addEventListener('click', function () {
-    history.replaceState(null, '', location.pathname);
+    setUrl(location.pathname);
     window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
   });
 
@@ -217,6 +228,7 @@
   function updatePage(p, loc) {
     var want = loc.panel;
     if (want !== shownPanel) {
+      try { sessionStorage.setItem('route-at', SCENES[want].id); } catch (err) { /* storage blocked */ }
       if (shownPanel >= 0 && panels[shownPanel]) panels[shownPanel].classList.remove('is-on');
       if (want >= 0 && panels[want]) panels[want].classList.add('is-on');
       shownPanel = want;
@@ -338,7 +350,9 @@
         card.style.setProperty('--lift', (o * o * 7).toFixed(1) + 'px');
         card.style.setProperty('--rot', (n > 1 ? o * 4.5 : (k % 2 ? 2.5 : -2.5)).toFixed(1) + 'deg');
         if (ev.images && ev.images.length) {
-          var img = el('img'); img.src = ev.images[0]; img.alt = ev.name || ''; img.loading = 'lazy';
+          // not loading=lazy: the cards wait off-screen inside a clipped layer, so a lazy
+          // image would only start downloading once the robot had already arrived
+          var img = el('img'); img.src = ev.images[0]; img.alt = ev.name || ''; img.decoding = 'async';
           card.appendChild(img);
         } else if (ev.results) {     // the sim racing card: a results sheet instead of a photo
           var sheet = el('div', 'float__sheet');
@@ -417,7 +431,7 @@
     var topCam = new T.Vector3(), topLook = new T.Vector3();
     function fitOverhead(w, h) {
       var phone = w <= 760;
-      var card = panels[1] && panels[1].getBoundingClientRect();
+      var card = sidePanel && sidePanel.getBoundingClientRect();
       var L = phone ? 12 : Math.min(w * 0.55, (card ? card.right : 0) + 24);
       var R = w - 12, Tp = 64, B = phone ? h * 0.46 : h - 16;
       var tanH = Math.tan(camera.fov * Math.PI / 360);
@@ -432,7 +446,7 @@
     var W = 1, H = 1, panelR = 0;
     function resize() {
       W = window.innerWidth; H = window.innerHeight;
-      var pr = panels[1] && panels[1].getBoundingClientRect();
+      var pr = sidePanel && sidePanel.getBoundingClientRect();
       panelR = W > 760 && pr ? pr.right : 0;
       renderer.setSize(W, H, false);
       camera.aspect = W / H;
@@ -550,7 +564,9 @@
 
         if (rm.photo) {
           var dist = camera.position.distanceTo(rm.anchor);
-          var want = focus ? 1 : isNext ? 0.32 : reached;
+          // only this stop's photos are lit (and the next one's, faintly);
+          // stops already passed put theirs away, so they never light up together
+          var want = focus ? 1 : isNext ? 0.32 : 0;
           var op = want * near * (1 - smooth((dist - (focus ? 36 : 28)) / 14));
           proj.copy(rm.anchor).project(camera);
           if (op < 0.02 || proj.z > 1 || Math.abs(proj.x) > 1.6 || Math.abs(proj.y) > 1.6) { if (rm.photo.style.opacity !== '0') rm.photo.style.opacity = '0'; return; }

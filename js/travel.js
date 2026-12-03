@@ -250,3 +250,17 @@
       'Every place is still listed in the panel.</p>';
   }
 })();
+
+/* ---------------- back to the route ----------------
+   The home page (js/lidar/main.js) remembers which stop you were at
+   when you left; "Back to the route" and "Continue the route" return
+   you there. Arriving here directly, they go to the travel stop. */
+(function () {
+  'use strict';
+  var at = null;
+  try { at = sessionStorage.getItem('route-at'); } catch (err) { /* storage blocked */ }
+  if (!at || !/^[a-z]+$/.test(at) || at === 'top') return;
+  document.querySelectorAll('[data-route-link]').forEach(function (a) {
+    a.href = 'index.html#' + at;
+  });
+})();

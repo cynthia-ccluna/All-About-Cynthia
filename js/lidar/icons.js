@@ -96,15 +96,37 @@
       return P;
     },
 
-    /* Robo@EEE / RoboCup@Home — a gripper about to pick up a mug */
-    mug: function () {
-      var P = [];
-      cyl(P, 0, 0.55, 0, 0.5, 1.1, 520, 'y', 1);
-      tube(P, function (t) { var a = -Math.PI / 2 + t * Math.PI; return [0.5 + 0.3 * Math.cos(a), 0.55 + 0.3 * Math.sin(a), 0]; }, 0.05, 160);
-      box(P, -0.36, 1.62, 0, 0.08, 0.5, 0.22, 90);
-      box(P, 0.36, 1.62, 0, 0.08, 0.5, 0.22, 90);
-      box(P, 0, 1.92, 0, 0.86, 0.1, 0.26, 120);
-      cyl(P, 0, 2.2, 0, 0.1, 0.46, 70, 'y', 0);
+    /* Robo@EEE — the team's Galaxea R1: a wheeled base, a jointed torso
+       column, a broad upper-body shell and two arms with grippers */
+    r1: function () {
+      var P = [], from;
+      from = P.length;                                          // base, narrower at the front
+      box(P, 0, 0.24, 0, 1.15, 0.3, 1.0, 280);
+      transform(P, from, function (x, y, z) { return [x * (1 - 0.22 * (z + 0.5)), y, z]; });
+      [[-0.46, -0.36], [0.46, -0.36], [-0.38, 0.36], [0.38, 0.36]].forEach(function (w) {
+        cyl(P, w[0], 0.09, w[1], 0.09, 0.08, 18, 'x', 2);
+      });
+      box(P, 0, 0.62, -0.05, 0.22, 0.46, 0.2, 90);              // lower torso link
+      cyl(P, 0, 0.88, -0.02, 0.14, 0.26, 60, 'x', 2);           // knee joint
+      box(P, 0, 1.12, 0, 0.24, 0.42, 0.22, 90);                 // upper torso link
+      cyl(P, 0, 1.36, 0, 0.14, 0.28, 60, 'x', 2);               // waist joint
+      from = P.length;                                          // shell: broad shoulders, tapering down
+      box(P, 0, 1.86, 0, 0.92, 0.82, 0.58, 430);
+      transform(P, from, function (x, y, z) {
+        var t = Math.min(1, Math.max(0, (y - 1.45) / 0.82));
+        return [x * (0.5 + 0.5 * Math.sqrt(t)), y, z * (0.75 + 0.25 * t)];
+      });
+      cyl(P, 0, 2.33, 0.04, 0.06, 0.1, 24, 'y', 2);              // sensor on top
+      [-1, 1].forEach(function (s) {
+        cyl(P, s * 0.54, 2.08, 0, 0.12, 0.16, 40, 'x', 2);       // shoulder
+        tube(P, function (t) { return lerp3([s * 0.6, 2.0, 0], [s * 0.62, 1.42, 0.02], t); }, 0.065, 80);     // upper arm
+        ell(P, s * 0.62, 1.4, 0.02, 0.09, 0.09, 0.09, 24);       // elbow
+        tube(P, function (t) { return lerp3([s * 0.62, 1.4, 0.02], [s * 0.56, 1.0, 0.36], t); }, 0.055, 70);  // forearm, reaching forward
+        box(P, s * 0.56, 0.96, 0.38, 0.16, 0.08, 0.1, 18);       // wrist
+        box(P, s * 0.56 - 0.04, 0.86, 0.4, 0.03, 0.14, 0.05, 12); // two-finger gripper
+        box(P, s * 0.56 + 0.04, 0.86, 0.4, 0.03, 0.14, 0.05, 12);
+      });
+      transform(P, 0, rotY(-0.5));
       return P;
     },
 
@@ -117,6 +139,24 @@
       box(P, 0.16, 1.93, 0, 0.42, 0.05, 0.1, 50);
       tube(P, bez([0.08, 1.78, 0], [0.75, 1.65, 0.05], [0.6, 0.85, 0.12]), 0.04, 170);
       cyl(P, 0.6, 0.75, 0.12, 0.06, 0.22, 40, 'y', 0);
+      return P;
+    },
+
+    /* Delta — a mobile robot: wheeled base, mast, head with a camera */
+    robot: function () {
+      var P = [];
+      cyl(P, 0, 0.22, 0, 0.62, 0.36, 520, 'y', 2);             // round base
+      [[-0.5, 0], [0.5, 0]].forEach(function (w) {              // drive wheels
+        cyl(P, w[0], 0.14, w[1], 0.14, 0.1, 60, 'x', 2);
+      });
+      cyl(P, 0, 0.96, 0, 0.1, 1.1, 160, 'y', 0);               // mast
+      box(P, 0, 1.62, 0, 0.7, 0.32, 0.4, 300);                 // torso / screen
+      box(P, 0, 2.06, 0, 0.56, 0.36, 0.4, 280);                // head
+      cyl(P, -0.13, 2.08, 0.22, 0.07, 0.06, 40, 'z', 2);       // stereo camera
+      cyl(P,  0.13, 2.08, 0.22, 0.07, 0.06, 40, 'z', 2);
+      cyl(P, 0, 2.3, 0, 0.03, 0.18, 24, 'y', 0);               // antenna
+      ell(P, 0, 2.42, 0, 0.05, 0.05, 0.05, 20);
+      transform(P, 0, rotY(-0.5));
       return P;
     },
 
@@ -178,7 +218,7 @@
       return P;
     },
 
-    /* 日本語 — the torii */
+    /* Japanese — the torii */
     torii: function () {
       var P = [], from;
       cyl(P, -0.85, 1.1, 0, 0.11, 2.2, 260, 'y', 0);
@@ -193,6 +233,17 @@
       box(P, 0, 1.97, 0, 0.12, 0.32, 0.1, 30);
       return P;
     }
+  };
+
+  /* Sharing — two speech bubbles, a conversation */
+  ICONS.bubble = function () {
+    var P = [];
+    ell(P, -0.3, 1.7, 0, 0.95, 0.58, 0.28, 560);
+    tube(P, bez([-0.65, 1.22, 0], [-0.8, 0.98, 0], [-1.0, 0.86, 0]), 0.05, 80);
+    [-0.65, -0.3, 0.05].forEach(function (x) { ell(P, x, 1.7, 0.3, 0.09, 0.09, 0.05, 30); });
+    ell(P, 0.62, 0.78, 0, 0.66, 0.42, 0.24, 380);
+    tube(P, bez([0.9, 0.44, 0], [1.02, 0.26, 0], [1.18, 0.16, 0]), 0.05, 60);
+    return P;
   };
 
   window.LIDAR_ICONS = ICONS;

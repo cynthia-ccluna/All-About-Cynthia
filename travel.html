@@ -24,16 +24,17 @@
 
 <a class="skip" href="#map">Skip to the map</a>
 
-<header class="nav is-stuck" id="nav">
-  <a class="nav__mark" href="index.html" aria-label="Cynthia Chen Ting-Ju — home">
-    CYNTHIA</a>
+<!-- the same nav as the home page (index.html) -->
+<header class="nav nav--route is-stuck" id="nav">
+  <a class="nav__mark" href="index.html" aria-label="Cynthia — back to the start">CYNTHIA</a>
   <nav class="nav__links" aria-label="Primary">
-    <a href="index.html#engineering"><span class="nav__idx">01</span> Under the Hood</a>
-    <a href="index.html#offclock"><span class="nav__idx">02</span> Off the Clock</a>
-    <a href="travel.html" aria-current="page"><span class="nav__idx">03</span> Travel</a>
-    <a href="index.html#contact"><span class="nav__idx">04</span> Contact</a>
+    <a href="index.html#work">On the Clock</a>
+    <a href="index.html#offclock">Off the Clock</a>
+    <a href="travel.html" aria-current="page">Travel</a>
+    <a href="index.html#contact">Contact</a>
   </nav>
-  <a class="nav__cta" href="index.html">&larr; Back home</a>
+  <a class="nav__quick" href="quick.html">Quick view</a>
+  <a class="nav__cta" href="assets/docs/Resume-Chen-Ting-Ju.pdf" target="_blank" rel="noopener">Résumé</a>
   <button class="nav__burger" id="burger" aria-expanded="false" aria-label="Open menu">
     <span></span><span></span>
   </button>
@@ -44,7 +45,9 @@
   <!-- ---------------- sidebar ---------------- -->
   <aside class="atlas__panel">
     <div class="atlas__head">
-      <p class="kicker">03 — the map</p>
+      <!-- js/travel.js points both "route" links at the stop you left the home page from -->
+      <a class="atlas__back" href="index.html#travel" data-route-link>&larr; Back to the route</a>
+      <p class="kicker">/travel</p>
       <h1 class="atlas__title">EVERYWHERE<br>I&rsquo;VE BEEN</h1>
       <p class="atlas__lede">Places I have actually stood in — not a wishlist. Pick a pin, or scroll
         the list.</p>
@@ -59,10 +62,9 @@
 
     <ol class="atlas__list" id="placeList"></ol>
 
-    <p class="atlas__note">
-      Add a place by editing <code>js/travel-data.js</code> — the map, the list and the
-      counters all read from that one file.
-    </p>
+    <div class="atlas__foot">
+      <a class="atlas__continue" href="index.html#travel" data-route-link>Continue the route &rarr;</a>
+    </div>
   </aside>
 
   <!-- ---------------- map ---------------- -->

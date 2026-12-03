@@ -5,6 +5,18 @@ dependencies. Double-click `index.html` and it runs.
 
 Live at **https://cynthia-ccluna.github.io/All-About-Cynthia/**
 
+### Previewing it from VS Code (Remote-SSH)
+
+1. In VS Code: **Terminal → New Terminal**, then run:
+   ```
+   python3 serve.py
+   ```
+2. Open the **Ports** tab (next to Terminal). If 8000 isn't listed, click
+   **Forward a Port** and type `8000`.
+3. Open **http://localhost:8000** in your browser (or click the globe icon
+   beside port 8000).
+4. Edit, save, refresh. Press **Ctrl+C** in that terminal to stop the server.
+
 ```
 index.html          hero → credo → Under the Hood → Off the Clock → travel → contact
 travel.html         the world map
@@ -33,7 +45,7 @@ for a few words of it, change it, save, refresh. No build step.
 | The event cards themselves | `js/events-data.js` | one `{ … }` per card |
 | Robo@EEE, URECA, Delta (the numbered list) | `index.html` | `work__copy` |
 | Teaching & leadership roles | `index.html` | `class="roles"` |
-| Music, 日本語, Passing it on | `index.html` | `score__item`, `tile__text` |
+| Music, Japanese, Sharing | `index.html` | `score__item`, `tile__text` |
 | Socials and contact | `index.html` | `socials`, `CONTACT` |
 | Travel pins | `js/travel-data.js` | one `{ … }` per pin |
 | The search/link-preview description | `index.html` | `<meta name="description">` |
