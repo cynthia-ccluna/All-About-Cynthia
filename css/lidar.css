@@ -45,13 +45,6 @@ body{
 a{ color:inherit; }
 :lang(zh-Hant){ font-family:var(--zh); }
 
-.skip{
-  position:fixed; left:var(--gutter); top:.6rem; z-index:50;
-  padding:.5rem .9rem; border-radius:6px;
-  background:var(--moose); color:#111; font-weight:600; text-decoration:none;
-  transform:translateY(-200%);
-}
-.skip:focus{ transform:none; }
 
 /* ---------- the canvas ---------- */
 .stage{
@@ -73,14 +66,13 @@ a{ color:inherit; }
   font-size:1rem; letter-spacing:.08em; opacity:1 !important;
 }
 .nav__links{ display:flex; gap:clamp(.8rem, 1.8vw, 1.6rem); margin-left:auto; }
-.nav__quick{ border-bottom:1px solid currentColor; }
 .nav__cta{
   padding:.45rem .9rem; border-radius:999px;
   background:var(--moose); color:#111; opacity:1 !important; font-weight:500;
 }
 @media (max-width:760px){
   .nav__links{ display:none; }
-  .nav__quick{ margin-left:auto; }
+  .nav__cta{ margin-left:auto; }
 }
 
 /* ---------- the route: tall, so scrolling has somewhere to go ---------- */
