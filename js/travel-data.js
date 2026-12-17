@@ -111,7 +111,7 @@ var TRAVEL_PLACES = [
     coords: [41.0082, 28.9784],
     year: 'May 2026', kind: 'explore',
     blurb: 'A free daytrip thanks to the Turkish Airlines.',
-    photo: 'assets/img/travel/istanbul.jpg', focus: '50% 100%', vlog: null
+    photo: 'assets/img/travel/istanbul.jpg', vlog: null
   },
   {
     name: 'Page, Arizona', country: 'United States',
@@ -132,7 +132,7 @@ var TRAVEL_PLACES = [
     coords: [48.2085, 16.3721],
     year: 'Jul 2026', kind: 'explore',
     blurb: 'Competing at ICRA 2026 and made many international friends with the same interests.',
-    photo: 'assets/img/travel/vienna.jpg', focus: '50% 0%', vlog: null
+    photo: 'assets/img/travel/vienna.jpg', vlog: null
   },
   {
     name: 'Busan', country: 'South Korea',
