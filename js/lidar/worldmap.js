@@ -4,7 +4,7 @@
    When the travel panel comes up, a LiDAR beam sweeps left to right
    and the world is "mapped in" as dots behind it (js/lidar/world-dots.js).
    Then every place in js/travel-data.js pins up, one after another,
-   and a route draws from each of them back home to Taipei.
+   and a route draws from each of them back home to Hsinchu.
 
    It also fills in the "N countries · M places" counts above the map.
    Add a place to travel-data.js and it shows up here by itself.
@@ -94,7 +94,7 @@
       ctx.fillStyle = moose; ctx.fillRect(beamX - 1, 0, 2, ch);
     }
 
-    // 2. routes home: a curve from each place to Taipei, drawn after its pin
+    // 2. routes home: a curve from each place to Hsinchu, drawn after its pin
     pins.forEach(function (p, k) {
       if (p === home) return;
       var t0 = PIN0 + k * PIN_GAP + 120, f = ease((t - t0) / ROUTE);

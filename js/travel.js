@@ -96,6 +96,7 @@
     var c = colorOf(p);
     var img = p.photo
       ? '<img class="pop__img" src="' + esc(p.photo) + '" alt="' + esc(p.name) +
+        (p.focus ? '" style="object-position:' + esc(p.focus) : '') +
         '" onerror="this.classList.add(\'is-empty\')">'
       : '';
     var vlog = (p.vlog && p.vlog.url)

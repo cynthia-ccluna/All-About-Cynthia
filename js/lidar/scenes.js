@@ -87,7 +87,7 @@ var LIDAR_SCENES = [
   { id: 'teaching',  at: 0.472, pt: 10,  cam: [-3, 12, 15],  look: [-5, 0.5, 0],    side: 1, name: 'Teaching',             icon: 'mortarboard',  photo: 'assets/img/projects/ros2-workshop.jpg', label: '/work/teaching' },
   { id: 'offclock',  at: 0.576, pt: 15,  cam: [0, 34, 24],   look: [0, 0, -27],     side: 0, name: 'Off the Clock',        part: 'off',                                                          label: '/life' },
   { id: 'music',     at: 0.644, pt: 17,  cam: [-3, 12, 15],  look: [-4, 0.5, -1],   side: 1, name: 'Music',                part: 'off', icon: 'note',   events: 'LIDAR_MUSIC',                    label: '/life/music' },
-  { id: 'japanese',  at: 0.725, pt: 20,  cam: [-3, 12, 15],  look: [-9, 0.5, -1],   side: 1, name: 'Japanese',             part: 'off', icon: 'torii',  photo: 'assets/img/travel/itoshima.jpg',  label: '/life/japanese' },
+  { id: 'japanese',  at: 0.725, pt: 20,  cam: [-3, 12, 15],  look: [-9, 0.5, -1],   side: 1, name: 'Japanese',             part: 'off', icon: 'torii',  photo: 'assets/img/story/japanese.jpg',   label: '/life/japanese' },
   { id: 'community', at: 0.794, pt: 24,  cam: [-3, 12, 15],  look: [-9, 0.5, -1],   side: 1, name: 'Sharing',              part: 'off', icon: 'bubble', events: 'LIDAR_COMMUNITY',                label: '/life/sharing' },
   { id: 'travel',    at: 0.851, pt: 26,  overhead: true, side: 0, name: 'Travel',    part: 'off',                                                                         label: '/travel · mapping' },
   { id: 'contact',   at: 0.954, pt: 31,  overhead: true, side: 0, name: 'Contact',                                                                                        label: '/goal_pose · loop closed' }
@@ -95,13 +95,13 @@ var LIDAR_SCENES = [
 
 /* polaroid lists for the off-the-clock stops (same fields as js/events-data.js) */
 var LIDAR_MUSIC = [
-  { name: 'Choir',   result: 'Holding your line while hearing seven others.',      images: ['assets/img/music/choir.jpg'] },
-  { name: 'Violin',  result: 'Second violin: the harmonic glue.',                  images: ['assets/img/music/violin.jpg'] },
-  { name: 'Ukulele', result: 'Four strings, no setup. The one that travels.',      images: ['assets/img/music/ukulele.jpg'] }
+  { name: 'Choir',   result: 'Crystal Children\'s Choir · NEHS student choir', images: ['assets/img/music/choir.jpg'] },
+  { name: 'Violin',  result: '8+ years in string orchestras.',                     images: ['assets/img/music/violin.jpg'] },
+  { name: 'Ukulele', result: 'Always packed, always singing along.',             images: ['assets/img/music/ukulele.jpg'] }
 ];
 var LIDAR_COMMUNITY = [
-  { name: 'Back in Taiwan', result: 'Talking to students about studying in Singapore', images: ['assets/img/story/sharing-talk.jpg'] },
-  { name: 'STSA', title: 'Singapore Taiwanese Student Association', result: 'Community events', images: ['assets/img/gallery/community-2.jpg'] }
+  { name: 'Back in Taiwan', result: 'Talks + Instagram on studying in Singapore', images: ['assets/img/story/sharing-talk.jpg'] },
+  { name: 'STSA', title: 'Singapore Taiwanese Student Association', result: 'Events so Taiwanese students feel at home', images: ['assets/img/gallery/community-2.jpg'] }
 ];
 
 /* The face, drawn on the map when the loop closes. Same [x, y] as the

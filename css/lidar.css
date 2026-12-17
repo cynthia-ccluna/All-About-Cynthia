@@ -114,6 +114,11 @@ a{ color:inherit; }
   margin:0 0 .6rem; color:var(--fg);
 }
 .stop__title--big{ font-size:clamp(2rem, 3vw + 1rem, 3.4rem); }
+/* who said a quoted title or lede: its own line, small and quiet */
+.stop__cite{
+  display:block; margin-top:.45rem; font-family:var(--mono); font-size:.74rem;
+  font-weight:400; font-stretch:100%; letter-spacing:.04em; color:var(--fg-soft);
+}
 .stop__minor{
   font-family:var(--display); font-stretch:112%; font-weight:700;
   font-size:1.1rem; margin:1.4rem 0 .2rem;
@@ -198,6 +203,9 @@ a{ color:inherit; }
 .chapter__text{ padding:clamp(1.4rem, 3vw, 2.8rem); align-self:center; }
 .stop--chapter .stop__mega{ font-size:clamp(2.2rem, 4.4vw, 4.6rem); letter-spacing:.03em; line-height:.95; }
 .stop--chapter .stop__lede{ margin:1rem 0 0 !important; }
+/* a quoted lede: one line when it fits, otherwise it breaks between the sentences, never inside one */
+.stop__lede--quote{ max-width:none; }
+.stop__lede--quote > span:not(.stop__cite){ white-space:nowrap; }
 .stop--chapter .chapter__stops{ justify-content:flex-start; }
 
 /* LiDAR scan: when a chapter comes up, a beam sweeps left to right across
@@ -368,7 +376,12 @@ a{ color:inherit; }
   transition:opacity .35s var(--ease), transform .5s var(--ease), visibility 0s linear .35s;
 }
 .detail.is-on{ opacity:1; visibility:visible; transform:translateY(-50%); transition:opacity .35s var(--ease), transform .5s var(--ease), visibility 0s; }
-.detail__card{ max-height:calc(100vh - 8rem); overflow:auto; background:rgba(251,248,243,.96); }
+/* the card never scrolls: the text keeps its size and the photo shrinks to the room that is left */
+.detail__card{
+  max-height:calc(100vh - 8rem); overflow:auto; background:rgba(251,248,243,.96);
+  display:flex; flex-direction:column;
+}
+.detail__card > *{ flex:none; }
 .has-detail .stop.is-on{ opacity:0; visibility:hidden; }
 .detail__top{ display:flex; align-items:center; justify-content:space-between; gap:1rem; margin-bottom:.8rem; }
 .detail__back{
@@ -381,8 +394,8 @@ a{ color:inherit; }
   background:none; color:var(--fg); font-size:1.05rem; line-height:1; cursor:pointer;
 }
 .detail__nav button:hover{ border-color:var(--moose); }
-.detail__fig{ margin:0 0 .8rem; background:#EFE9E0; border-radius:6px; overflow:hidden; }
-.detail__fig img{ display:block; width:100%; max-height:min(52vh, 30rem); object-fit:contain; }
+.detail__card > .detail__fig{ flex:0 1 auto; min-height:7rem; display:flex; margin:0 0 .8rem; background:#EFE9E0; border-radius:6px; overflow:hidden; }
+.detail__fig img{ display:block; width:100%; height:auto; max-height:min(52vh, 30rem); min-height:0; object-fit:contain; }
 .detail__thumbs{ display:flex; gap:.4rem; margin:-.3rem 0 .9rem; }
 .detail__thumbs button{
   width:3.4rem; height:2.6rem; padding:0; border:2px solid transparent; border-radius:4px;
@@ -444,4 +457,9 @@ a{ color:inherit; }
 @media (prefers-reduced-motion: reduce){
   .stop, .stop.is-on{ transition:opacity .2s linear, visibility 0s; }
   .stop__hint{ animation:none; }
+}
+
+/* on a phone a whole sentence can be wider than the card, so let it wrap normally */
+@media (max-width: 480px){
+  .stop__lede--quote > span:not(.stop__cite){ white-space:normal; }
 }
